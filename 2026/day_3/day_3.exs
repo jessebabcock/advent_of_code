@@ -1,5 +1,4 @@
-# i am fucking cooked on day 3 lmao, did part 1 by calculating distances of previous tree positions but rotation
-# fucked everything up so i had to see what other people did
+# found some help on part 2, day 3 already cooked my ass
 defmodule Results do
   def get_result(input) do
     {_, points} =
