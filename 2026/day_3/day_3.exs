@@ -1,6 +1,6 @@
 # i am fucking cooked on day 3 lmao, did part 1 by calculating distances of previous tree positions but rotation
 # fucked everything up so i had to see what other people did
-# need to add caching because of double counting but we take those i guess
+# not really sure why its double counting but it is
 defmodule Results do
   def get_result(input) do
     {_, points} =
