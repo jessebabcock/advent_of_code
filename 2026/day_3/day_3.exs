@@ -19,28 +19,33 @@ defmodule Results do
 
         {row + 1, line ++ points}
       end)
+
     get_squares(points) |> Kernel.div(2) |> IO.puts()
   end
 
   defp get_squares(points) do
     count =
       Enum.reduce(0..(length(points) - 2), 0, fn first_point, squares ->
-        count = Enum.reduce((first_point + 1)..(length(points) - 1), 0, fn second_point, acc ->
-              {first_y, first_x} = Enum.at(points, first_point)
-              {second_y, second_x} = Enum.at(points, second_point)
-              dx = first_x - second_x
-              dy = first_y - second_y
-              third_point = {second_y - dx, second_x + dy}
-              fourth_point = {first_y - dx, first_x + dy}
+        count =
+          Enum.reduce((first_point + 1)..(length(points) - 1), 0, fn second_point, acc ->
+            {first_y, first_x} = Enum.at(points, first_point)
+            {second_y, second_x} = Enum.at(points, second_point)
+            dx = first_x - second_x
+            dy = first_y - second_y
+            third_point = {second_y - dx, second_x + dy}
+            fourth_point = {first_y - dx, first_x + dy}
+
             if third_point in points and
-              fourth_point in points do
+                 fourth_point in points do
               acc + 1
-              else
+            else
               acc
-              end
+            end
           end)
+
         squares + count
       end)
+
     count
   end
 end
