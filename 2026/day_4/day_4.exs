@@ -24,9 +24,9 @@ defmodule Results do
     line = String.to_charlist(line)
     len = length(line)
     Enum.find(1..len, fn period ->
-      Enum.all?(0..(period - 1), fn r ->
+      Enum.all?(0..(period - 1), fn start_pos ->
         line
-        |> Enum.drop(r)
+        |> Enum.drop(start_pos)
         |> Enum.take_every(period)
         |> Enum.reject(&(&1 == ??))
         |> Enum.uniq()
