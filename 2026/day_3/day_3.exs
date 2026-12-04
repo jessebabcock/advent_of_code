@@ -1,4 +1,3 @@
-# found some help on part 2, day 3 already cooked my ass
 defmodule Results do
   def get_result(input) do
     {_, points} =
