@@ -13,16 +13,16 @@ defmodule Result do
     |> IO.inspect()
   end
 
-  defp keep_iterating(frontier, seen, operations) do
-    if MapSet.size(frontier) == 0 do
+  defp keep_iterating(curr_numbers, seen, operations) do
+    if MapSet.size(curr_numbers) == 0 do
       seen
     else
-      next_frontier =
-        for num <- frontier, operation <- operations, into: MapSet.new() do
+      new_numbers =
+        for num <- curr_numbers, operation <- operations, into: MapSet.new() do
           do_operation(num, operation)
         end
 
-      unseen = MapSet.difference(next_frontier, seen)
+      unseen = MapSet.difference(new_numbers, seen)
       keep_iterating(unseen, MapSet.union(seen, unseen), operations)
     end
   end
