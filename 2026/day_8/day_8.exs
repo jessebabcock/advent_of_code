@@ -6,8 +6,8 @@ defmodule Result do
     target_length = String.to_integer(target_length)
     seed = String.to_charlist(seed)
     IO.inspect {seed, target_length, target_start}
-    get_password seed, target_start, target_length
-    get_password seed, target_start + 100000000000000, target_length
+    get_password(seed, target_start, target_length) |> IO.inspect()
+    get_password(seed, target_start + 100000000000000, target_length) |> IO.inspect()
   end
 
   defp find_character(step, seed_length, position) do
@@ -36,13 +36,11 @@ defmodule Result do
   end
   defp get_password(seed, target_start, target_length) do
     seed_length = length(seed)
-    Enum.reduce(0..target_length - 1, ~c"", fn n, password ->
+    password = Enum.reduce(0..(target_length - 1), ~c"", fn n, password ->
       [get_char(seed, target_start + n - 1, seed_length) | password]
     end)
     |> Enum.reverse()
-    |> IO.inspect()
   end
-
 end
 
 {:ok, input} = File.read "input"
